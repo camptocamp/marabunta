@@ -122,6 +122,12 @@ def migrate(config):
 
         try:
             while not application_lock.acquired:
+                if not application_lock.is_alive():
+                    # the thread crashed (e.g. lost connection) before
+                    # acquiring the lock: don't wait forever
+                    raise RuntimeError(
+                        "The application lock thread stopped unexpectedly"
+                    )
                 time.sleep(0.5)
             else:
                 if application_lock.replica:
