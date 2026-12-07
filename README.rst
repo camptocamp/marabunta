@@ -187,6 +187,19 @@ Here is an Example migration file:
             upgrade:
               - popeye
 
+Schema validation
+-----------------
+``marabunta/migration.schema.json`` is a JSON Schema for the migration file.
+Editors using the YAML Language Server (VS Code's YAML extension, Neovim, ...)
+validate the file inline when it starts with:
+
+.. code-block:: yaml
+
+    # yaml-language-server: $schema=https://raw.githubusercontent.com/camptocamp/marabunta/master/marabunta/migration.schema.json
+
+Editors do not pick the schema up otherwise: the file name ``migration.yml``
+is too generic to be matched automatically.
+
 
 Development
 ===========

@@ -8,6 +8,8 @@ Unreleased
 
 **Features**
 
+* Add ``migration.schema.json`` JSON Schema for validating ``migration.yml`` files
+
 **Bugfixes**
 
 * Do not hang on Ctrl+C (or any error) while waiting for a concurrent
